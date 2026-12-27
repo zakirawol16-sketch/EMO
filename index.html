@@ -1,0 +1,65 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#101a2b"><meta name="description" content="Ethiopian Mathematical Olympiad study and practice">
+<link rel="manifest" href="manifest.webmanifest"><link rel="icon" href="icon.svg"><link rel="stylesheet" href="styles.css">
+<title>EMO Prep — Olympiad Training</title>
+</head>
+<body>
+<div class="app-shell">
+<aside class="sidebar">
+  <a class="brand" href="#" data-page="dashboard"><span class="brand-mark">∑</span><span><b>EMO PREP</b><small>OLYMPIAD TRAINING</small></span></a>
+  <div class="side-label">WORKSPACE</div>
+  <button class="nav-item active" data-page="dashboard"><span>⌂</span> Dashboard</button>
+  <button class="nav-item" data-page="learn"><span>▤</span> Learn topics</button>
+  <button class="nav-item" data-page="practice"><span>✳</span> Practice</button>
+  <button class="nav-item" data-page="papers"><span>✎</span> Past papers</button>
+  <button class="nav-item" data-page="mock"><span>◷</span> Mock exam</button>
+  <button class="nav-item" data-page="progress"><span>▥</span> My progress</button>
+  <div class="sidebar-bottom"><div class="offline-pill"><i></i> Offline-ready after first visit</div><small>Built for focused problem solving.</small></div>
+</aside>
+<main class="main">
+<header class="topbar"><button id="menuBtn" class="icon-btn" aria-label="Open navigation">☰</button><div><span class="top-eyebrow">ETHIOPIAN MATHEMATICAL OLYMPIAD</span><h1 id="pageTitle">Your training dashboard</h1></div><button id="installBtn" class="btn btn-outline" hidden>＋ Install app</button></header>
+<section id="dashboard" class="page active">
+ <div class="hero"><div><span class="eyebrow light">YOUR OLYMPIAD WORKSPACE</span><h2>Think clearly.<br><em>Prove confidently.</em></h2><p>Build the foundations, practise unfamiliar problems, and learn to write complete solutions.</p><button class="btn btn-light" data-goto="learn">Continue learning <b>→</b></button></div><div class="hero-art"><div class="orbit orbit-one"></div><div class="orbit orbit-two"></div><div class="math-symbol">π<br><span>∑</span></div><div class="float-chip chip-a">a² + b²</div><div class="float-chip chip-b">GCD(a,b)</div><div class="float-chip chip-c">∠ABC</div></div></div>
+ <div class="stat-grid"><article class="stat-card"><span>TOPICS</span><strong id="topicCount">16</strong><small>Across 6 learning units</small></article><article class="stat-card"><span>COMPLETED</span><strong id="doneCount">0</strong><small id="doneSub">Keep building your streak</small></article><article class="stat-card"><span>BEST PRACTICE</span><strong id="bestScore">—</strong><small>Highest recorded score</small></article><article class="stat-card"><span>BOOKMARKS</span><strong id="bookmarkCount">0</strong><small>Problems saved to revisit</small></article></div>
+ <div class="section-row"><div><span class="eyebrow">YOUR CURRICULUM</span><h2>Six learning units</h2></div><button class="text-btn" data-goto="learn">View all topics →</button></div>
+ <div id="unitCards" class="unit-grid"></div>
+ <div class="section-row"><div><span class="eyebrow">PICK UP WHERE YOU LEFT OFF</span><h2>Continue studying</h2></div></div>
+ <div id="continueCard" class="continue-card"></div>
+</section>
+<section id="learn" class="page">
+ <div class="page-intro"><span class="eyebrow">THE FULL CURRICULUM</span><h2>Learn the tools behind the problems.</h2><p>Move from foundations to advanced Olympiad reasoning. Mark topics complete as you master them.</p></div>
+ <div class="toolbar"><label class="searchbox">⌕ <input id="topicSearch" placeholder="Search topics or subtopics..." aria-label="Search topics"></label><select id="unitFilter" aria-label="Filter by learning unit"><option value="all">All learning units</option></select><select id="levelFilter" aria-label="Filter by priority"><option value="all">All priorities</option><option value="Core">Core priority</option><option value="High">High priority</option><option value="Supporting">Supporting</option></select></div>
+ <div id="topicList" class="topic-list"></div>
+</section>
+<section id="lesson" class="page">
+ <button class="back-link" id="backToTopics">← All topics</button><div id="lessonContent"></div>
+ <div class="lesson-actions"><button class="btn btn-outline" id="bookmarkTopic">☆ Save topic</button><button class="btn btn-primary" id="completeTopic">Mark complete ✓</button><button class="btn btn-primary" id="nextTopic">Next topic →</button></div>
+</section>
+<section id="practice" class="page">
+ <div class="page-intro"><span class="eyebrow">ACTIVE RECALL</span><h2>Practise until the method sticks.</h2><p>Original questions inspired by common Olympiad skills. Choose a unit or mix everything.</p></div>
+ <div class="toolbar"><select id="practiceFilter"><option value="all">All topics · Mixed practice</option></select><select id="practiceLevel"><option value="all">All difficulty levels</option><option value="Foundation">Foundation</option><option value="Intermediate">Intermediate</option><option value="Olympiad">Olympiad</option></select><button class="btn btn-primary" id="startPractice">Start practice</button></div>
+ <div id="practiceArea" class="practice-area"><div class="empty-state"><div>✳</div><h3>Ready when you are</h3><p>Choose a topic and start a practice set. Explanations appear after you submit.</p></div></div>
+</section>
+<section id="papers" class="page">
+ <div class="page-intro"><span class="eyebrow">ETHIOPIAN OLYMPIAD PAPERS</span><h2>Real problems, worked through.</h2><p>Problems from the 2022 elimination paper and the 2025 regional paper, lightly reworded. Solutions are our own, not an official answer key. Try each one before opening the hint.</p></div>
+ <div class="toolbar"><select id="paperFilter" aria-label="Filter by paper"><option value="all">Both papers</option><option>Stage 1 · Nov 2022</option><option>Stage 2 · May 2025</option></select><select id="pointsFilter" aria-label="Filter by points"><option value="all">All point values</option><option value="3">3 points</option><option value="4">4 points</option><option value="5">5 points</option><option value="8">8 points</option><option value="proof">7-point proofs</option></select></div>
+ <div id="paperList" class="practice-area"></div>
+</section>
+<section id="mock" class="page">
+ <div class="page-intro"><span class="eyebrow">EXAM SIMULATION</span><h2>Mixed Olympiad challenge.</h2><p>Try a timed set, then review every explanation. This is original practice, not an official EMO paper.</p></div>
+ <div class="mock-intro panel"><div><b>12 questions</b><span>Mixed topics · Multiple choice</span></div><div><b>35 minutes</b><span>Suggested practice time</span></div><div><b>Review mode</b><span>Solutions after submission</span></div></div>
+ <button class="btn btn-primary" id="startMock">Begin mock exam →</button><div id="mockArea" class="practice-area"></div>
+</section>
+<section id="progress" class="page">
+ <div class="page-intro"><span class="eyebrow">YOUR DEVELOPMENT</span><h2>Progress you can build on.</h2><p>Completion, practice scores and saved topics stay on this device.</p></div>
+ <div class="progress-layout"><div class="panel"><h3>Topic completion</h3><div class="big-progress"><strong id="progressPercent">0%</strong><div class="progress-track"><i id="progressFill"></i></div><span id="progressLabel">0 of 16 topics completed</span></div><div id="unitProgress"></div></div><div class="panel"><h3>Practice history</h3><div id="scoreHistory"></div><h3 class="subhead">Saved topics</h3><div id="savedTopics"></div></div></div>
+ <button class="btn btn-danger" id="resetProgress">Reset progress on this device</button>
+</section>
+<footer>EMO PREP <span>Independent study resource · Not an official EMO publication</span></footer>
+</main></div>
+<script src="extras.js"></script>
+<script src="app.js"></script>
+</body></html>
